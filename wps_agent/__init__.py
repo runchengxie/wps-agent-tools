@@ -199,4 +199,3 @@ def main(argv=None):
         return e.exit_code
     except (BrokenPipeError, KeyboardInterrupt):
         return 5
-

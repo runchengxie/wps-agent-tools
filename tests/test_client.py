@@ -63,7 +63,7 @@ class Tests(unittest.TestCase):
     def test_retry_and_permission(self, sleep):
         for status, count in ((429, 3), (503, 3), (401, 1), (403, 1), (302, 1)):
             c = Client('secret')
-            c.opener.open = Mock(side_effect=HTTPError('secret', status, 'body', {}, None))
+            c.opener.open = Mock(side_effect=HTTPError('secret', status, 'body', {}, io.BytesIO()))
             with self.assertRaises(Error) as caught:
                 c.request('https://openapi.wps.cn', '/v7/test')
             self.assertEqual(c.opener.open.call_count, count)
@@ -99,7 +99,7 @@ class Tests(unittest.TestCase):
     def test_retry_after(self, clock, sleep):
         for header, retries in (('3', True), ('Thu, 01 Jan 1970 00:00:05 GMT', True), ('11', False), ('Thu, 01 Jan 1970 00:00:20 GMT', False)):
             c = Client('secret')
-            error = HTTPError('safe', 429, 'safe', {'Retry-After': header}, None)
+            error = HTTPError('safe', 429, 'safe', {'Retry-After': header}, io.BytesIO())
             c.opener.open = Mock(side_effect=[error, self.response({'code': 0})])
             if retries:
                 c.request('https://openapi.wps.cn', '/v7/test')

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "wps-agent-tools"
+version = "0.1.0"
+requires-python = ">=3.9"
+description = "Standard-library read-only WPS CLI"
+license = {text = "MIT"}
+dependencies = []
+[project.scripts]
+wps-agent = "wps_agent:main"
+[tool.setuptools.packages.find]
+include = ["wps_agent*"]
